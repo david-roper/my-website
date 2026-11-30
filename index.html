@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>David Roper</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday-professional: a developer's portfolio that reads like a well-made datasheet
+   IDEA the data-capture record: his work is collecting clean data, so the page is ruled, exact, record-like
+   PICTURE a large grid of experiment records filling in, cobalt cells, the 14,000+ figure at its corner
+   COLOUR white ground, black ink, cobalt #1240e0 strip and marks, pale #eef2ff zones; night #0a0d18
+   TYPE Space Grotesk 600 for display + Inter for text
+   LAYOUT laptop: name and intro left, record grid right on a cobalt band; phone: name, grid, links, then sections stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#0b0c10,#e9ecf5);--mute:light-dark(#4a4f5c,#a3aac0);--co:light-dark(#1240e0,#5b7cff);--pale:light-dark(#eef2ff,#121a33);--line:light-dark(#d8ddea,#242c45);--band:light-dark(#1240e0,#0f1d52);--bandink:#ffffff}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;letter-spacing:-.02em;line-height:1.08;margin:0}
+a{color:var(--co)}
+.wrap,.wrap1{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+nav{position:sticky;top:0;z-index:5;background:var(--band);color:var(--bandink)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;padding:12px max(5vw,16px)}
+nav b{font-family:"Space Grotesk",sans-serif;font-weight:600;margin-right:auto}
+nav a{color:var(--bandink);text-decoration:none;opacity:.85;font-size:15px;padding:6px 0}
+nav a:hover,nav a:focus-visible{opacity:1;text-decoration:underline}
+.hero{background:var(--band);color:var(--bandink);padding-top:clamp(20px,3vw,40px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:stretch}
+.hero h1{font-size:clamp(40px,6vw,68px)}
+.hero .role{font-family:"Space Grotesk",sans-serif;font-size:clamp(19px,2vw,24px);margin:14px 0 18px;opacity:.95}
+.hero p{max-width:60ch;margin:0 0 22px;color:#e4e9ff}
+.links{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:6px;border:1.5px solid #ffffff;color:#fff;text-decoration:none;font-weight:500}
+.btn.solid{background:#fff;color:#1240e0}
+.btn:hover,.btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.meta{margin-top:18px;font-size:15px;color:#cdd7ff}
+.fig{position:relative;min-height:340px;border-radius:8px;overflow:hidden;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.25)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.cap{position:absolute;left:16px;bottom:14px;background:#fff;color:#0b0c10;border-radius:6px;padding:10px 14px;box-shadow:0 2px 0 rgba(0,0,0,.15)}
+.cap strong{display:block;font-family:"Space Grotesk",sans-serif;font-size:clamp(26px,3vw,34px);line-height:1;color:#1240e0}
+.cap span{font-size:14px}
+.figures{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));border-top:1px solid rgba(255,255,255,.3);margin-top:clamp(24px,3vw,40px)}
+.figures div{padding:16px 12px 4px 0}
+.figures strong{display:block;font-family:"Space Grotesk",sans-serif;font-size:clamp(24px,2.6vw,32px);line-height:1.1}
+.figures span{font-size:14px;color:#d6defe}
+section h2{font-size:clamp(30px,3.4vw,42px);margin-bottom:8px}
+.lede{color:var(--mute);margin:0 0 28px;max-width:62ch}
+.job{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:8px 32px;padding:22px 0;border-top:1px solid var(--line)}
+.job:last-child{border-bottom:1px solid var(--line)}
+.when{font-size:15px;color:var(--mute);white-space:nowrap}
+.job h3{font-size:21px}
+.org{color:var(--co);font-weight:500;margin:2px 0 8px}
+.job ul{margin:0;padding-left:1.1em}
+.job li{margin:4px 0}
+.alt{background:var(--pale)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:20px;display:flex;flex-direction:column;gap:8px}
+.card h3{font-size:20px}
+.card p{margin:0;color:var(--mute);font-size:15.5px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:8px}
+.tags span{font-size:13px;padding:3px 9px;border-radius:99px;background:var(--pale);color:var(--ink);border:1px solid var(--line)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.award{padding:16px 0;border-top:1px solid var(--line)}
+.award h3{font-size:19px}
+.award p{margin:4px 0 0;color:var(--mute);font-size:15.5px}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:0 32px}
+.skill{padding:14px 0;border-top:1px solid var(--line)}
+.skill b{display:block;font-family:"Space Grotesk",sans-serif;font-weight:600;margin-bottom:4px}
+.skill span{color:var(--mute);font-size:15.5px}
+footer{background:var(--band);color:#fff}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:end}
+footer h2{font-size:clamp(30px,3.4vw,42px)}
+footer p{color:#dbe3ff;margin:10px 0 0;max-width:52ch}
+.contact{display:grid;gap:10px}
+.contact div{display:flex;flex-wrap:wrap;gap:4px 12px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.3)}
+.contact span{color:#cdd7ff;min-width:6em}
+.contact a{color:#fff;overflow-wrap:anywhere}
+.fine{font-size:13px;color:#c2ceff;margin-top:28px}
+@media(max-width:900px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){.hero .wrap,.two,footer .wrap{grid-template-columns:minmax(0,1fr)}.fig{min-height:260px}.job{grid-template-columns:minmax(0,1fr)}.cards{grid-template-columns:minmax(0,1fr)}nav a.opt{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>David Roper</b><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#awards" class="opt">Awards</a><a href="#education" class="opt">Education</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div></nav>
+
+<header class="hero band">
+  <div class="wrap">
+    <div>
+      <h1>David Roper</h1>
+      <div class="role">Software developer for research and clinical teams</div>
+      <p>I design and build practical tools, from web applications to automated data pipelines with graphical front ends, and take them from idea to production for clinical and neuroscience research teams. I work across TypeScript, React, Node.js and Python, and use AI coding tools and locally hosted open-source models to deliver faster with tests to back every change.</p>
+      <div class="links">
+        <a class="btn solid" href="https://github.com/david-roper">GitHub</a>
+        <a class="btn" href="https://linkedin.com/in/david-l-roper">LinkedIn</a>
+        <a class="btn" href="#contact">Get in touch</a>
+      </div>
+      <div class="meta">Montréal, QC · English and French</div>
+    </div>
+    <div class="fig" id="fig" aria-label="Grid of experiment records filling in">
+      <svg id="grid" role="img" aria-hidden="true"></svg>
+      <div class="cap"><strong>14,000+</strong><span>experiment records in Mouse Open Data Capture</span></div>
+    </div>
+  </div>
+  <div class="wrap1">
+    <div class="figures">
+      <div><strong>3 years</strong><span>shipping software at the Douglas</span></div>
+      <div><strong>$50,000</strong><span>Ludmer Centre seed grant, as developer</span></div>
+      <div><strong>BEng</strong><span>Software Engineering, Concordia</span></div>
+      <div><strong>3rd place</strong><span>ConUHacks VII</span></div>
+    </div>
+  </div>
+</header>
+
+<section class="band" id="experience">
+  <div class="wrap">
+    <h2>Experience</h2>
+    <p class="lede">Three years building production tools for clinicians and researchers, after co-op internships in consulting, rail and imaging.</p>
+    <div class="job">
+      <div class="when">Sept 2023 – Nov 2026</div>
+      <div>
+        <h3>Junior Developer</h3>
+        <div class="org">Douglas Mental Health University Institute, Verdun</div>
+        <ul>
+          <li>Build and ship features for TypeScript/React web applications used by clinicians with the Douglas Neuroinformatics team, protected by an end-to-end test suite.</li>
+          <li>Developed data-collection software for the TRIDENT preclinical trials initiative (McGill–Western), including Marmoset Open Data Capture, a publicly hosted web app with dozens of experiment instruments, and touchscreen software for the CoBrA Lab.</li>
+          <li>Develop metadata-tracking tools for animal research labs and integrate them with Mouse Open Data Capture, which now holds 14,000+ experiment records.</li>
+          <li>Build automated data pipeline applications with GUI front ends for neuroscience research teams.</li>
+          <li>Merged and harmonized research datasets covering hundreds of participants each, including the PEPP study and questionnaire data from the Douglas Adolescent Depression Cohort.</li>
+          <li>Use LLMs, including locally hosted private and open-source models, to generate workflows and test suites, refactor code and improve data pipelines.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="job">
+      <div class="when">May 2022 – Aug 2022</div>
+      <div>
+        <h3>Identity &amp; Access Management Intern</h3>
+        <div class="org">Indigo Consulting, Montréal</div>
+        <ul>
+          <li>Created API test suites for ForgeRock IDM servers and containerized them with Docker.</li>
+          <li>Helped the consulting team deliver and maintain identity server solutions for clients.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="job">
+      <div class="when">May 2021 – Aug 2021</div>
+      <div>
+        <h3>Data Engineering Intern</h3>
+        <div class="org">Alstom, St-Bruno</div>
+        <ul>
+          <li>Built weekly Power BI KPI dashboards tracking hundreds of rail shipments for the business intelligence team.</li>
+          <li>Developed a Python script that merged thousands of rail transactions from SAP databases into a single Excel file.</li>
+          <li>Maintained and automated KPI reporting with Python, R and VBA scripts in an Agile environment.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="job">
+      <div class="when">Sept 2020 – Dec 2020</div>
+      <div>
+        <h3>Programming / Applications Development Intern</h3>
+        <div class="org">Matrox, Montréal</div>
+        <ul>
+          <li>Developed and maintained employee web applications with the IT team, using the MVC design pattern.</li>
+          <li>Tested and debugged company websites and databases.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="projects">
+  <div class="wrap">
+    <h2>Projects</h2>
+    <p class="lede">Open-source tools and side projects, from clinical data capture to music generation.</p>
+    <div class="cards">
+      <article class="card"><h3>Open Data Capture</h3><p>A web platform for collecting clinical neuroscience data. I'm a core contributor, building features used by clinicians and keeping them stable with end-to-end tests.</p><div class="tags"><span>TypeScript</span><span>React</span><span>Node.js</span><span>Playwright</span></div></article>
+      <article class="card"><h3>Mouse Open Data Capture</h3><p>The preclinical version of Open Data Capture, with metadata-tracking tools for animal research labs. It now holds more than 14,000 experiment records.</p><div class="tags"><span>TypeScript</span><span>React</span><span>Research data</span></div></article>
+      <article class="card"><h3>Marmoset Open Data Capture</h3><p>A publicly hosted web app with dozens of experiment instruments, built for the TRIDENT preclinical trials initiative between McGill and Western.</p><div class="tags"><span>Web app</span><span>Preclinical trials</span></div></article>
+      <article class="card"><h3>Nipoppy pipelines</h3><p>Implemented fMRI processing pipelines in the Nipoppy ecosystem, and co-authored a 2026 OHBM abstract on its pipeline store, ecosystem and community.</p><div class="tags"><span>Python</span><span>Neuroimaging</span></div></article>
+      <article class="card"><h3>Melody</h3><p>A machine learning app that generates a chord progression and bassline from a melody the user enters. Third place at ConUHacks VII.</p><div class="tags"><span>Python</span><span>Machine learning</span><span>Hackathon</span></div></article>
+      <article class="card"><h3>Putter's Pickles supply app</h3><p>Engineering capstone (2023): a supply-management web app for a small food producer.</p><div class="tags"><span>KeystoneJS</span><span>GraphQL</span><span>Prisma</span></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="awards">
+  <div class="wrap two">
+    <div>
+      <h2>Awards &amp; grants</h2>
+      <div class="award"><h3>Ludmer Centre Seed Fund Grant 2025 ($50,000)</h3><p>Developer on “Improving Neuroinformatics Workflows in Preclinical Research: Preclinical Open Data Capture” (PI: Mallar Chakravarty, PhD; co-recipient: Rose Bagot, PhD).</p></div>
+      <div class="award"><h3>ConUHacks VII, 3rd place</h3><p>For Melody, a machine learning app that turns a melody into a chord progression and bassline.</p></div>
+      <div class="award"><h3>OHBM 2026 abstract, co-author</h3><p>On the Nipoppy pipeline store, ecosystem and community.</p></div>
+    </div>
+    <div id="education">
+      <h2>Education</h2>
+      <div class="award"><h3>BEng Software Engineering (Co-op)</h3><p>Concordia University, Montréal · Sept 2019 – June 2023</p></div>
+      <div class="award"><h3>DEC, Pure and Applied Sciences</h3><p>Marianopolis College, Montréal · Aug 2017 – May 2019</p></div>
+      <div class="award"><h3>High school diploma</h3><p>Lower Canada College, Montréal · Sept 2012 – June 2017</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="skills">
+  <div class="wrap">
+    <h2>Skills</h2>
+    <p class="lede">The tools I use day to day, and the ones I've worked with along the way.</p>
+    <div class="skills">
+      <div class="skill"><b>Web</b><span>TypeScript, React, Node.js, .NET, Keystone, REST APIs</span></div>
+      <div class="skill"><b>Testing &amp; DevOps</b><span>Playwright, Vitest, Jest, Cypress, Docker, Jenkins</span></div>
+      <div class="skill"><b>Data &amp; ML</b><span>Python, Pandas, NumPy, PyTorch, scikit-learn, R, VBA, Power BI</span></div>
+      <div class="skill"><b>AI-assisted development</b><span>Claude, OpenCode, Qwen, Copilot, locally hosted open-source LLMs</span></div>
+      <div class="skill"><b>Other languages</b><span>C#, C++, Java, Ruby, Lisp</span></div>
+      <div class="skill"><b>Spoken languages</b><span>English and French (bilingual)</span></div>
+    </div>
+  </div>
+</section>
+
+<footer class="band" id="contact">
+  <div class="wrap">
+    <div>
+      <h2>Let's work together</h2>
+      <p>I'm looking for my next developer role in Montréal or remote. If you're building tools people rely on, I'd like to hear about it.</p>
+    </div>
+    <div class="contact">
+      <div><span>Email</span><a href="mailto:davidroper321@gmail.com">davidroper321@gmail.com</a></div>
+      <div><span>GitHub</span><a href="https://github.com/david-roper">github.com/david-roper</a></div>
+      <div><span>LinkedIn</span><a href="https://linkedin.com/in/david-l-roper">linkedin.com/in/david-l-roper</a></div>
+    </div>
+  </div>
+  <div class="wrap"><p class="fine">© 2026 David Roper</p></div>
+</footer>
+
+<script>
+{
+  const s = document.getElementById('grid');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let seed = 7, cells = [], timer = null;
+  const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  const draw = () => {
+    const W = s.clientWidth, H = s.clientHeight;
+    if (!W || !H) return;
+    const size = W < 520 ? 16 : 20, gap = 4;
+    const cols = Math.floor((W - gap) / (size + gap)), rows = Math.floor((H - gap) / (size + gap));
+    const ox = (W - cols * (size + gap) + gap) / 2, oy = (H - rows * (size + gap) + gap) / 2;
+    seed = 7; cells = [];
+    let out = '';
+    for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+      const v = rnd();
+      const fill = v < .55 ? '#ffffff' : v < .8 ? '#b9c8ff' : v < .93 ? '#7e98ff' : 'rgba(255,255,255,.12)';
+      const i = cells.length;
+      cells.push(i);
+      out += `<rect id="c${i}" x="${ox + c * (size + gap)}" y="${oy + r * (size + gap)}" width="${size}" height="${size}" rx="3" fill="${fill}" opacity="${v < .93 ? .92 : 1}"/>`;
+    }
+    s.innerHTML = out;
+    if (!reduce) pulse();
+  };
+  const pulse = () => {
+    clearInterval(timer);
+    timer = setInterval(() => {
+      if (!cells.length) return;
+      const el = document.getElementById('c' + Math.floor(Math.random() * cells.length));
+      if (!el) return;
+      el.setAttribute('fill', '#ffd84d');
+      setTimeout(() => el.setAttribute('fill', '#ffffff'), 900);
+    }, 220);
+  };
+  const ro = new ResizeObserver(draw);
+  ro.observe(s);
+}
+</script>
+</body>
+</html>
