@@ -74,7 +74,7 @@ export default function RecordGrid() {
   }, [cells])
 
   return (
-    <svg id="grid" ref={svgRef} role="img" aria-hidden="true">
+    <svg id="grid" ref={svgRef} role="img" aria-hidden="true" className="absolute inset-0 size-full">
       {cells.map((cell, i) => (
         <rect key={i} x={cell.x} y={cell.y} width={size} height={size} rx={3} fill={cell.fill} opacity={cell.opacity} />
       ))}

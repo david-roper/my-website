@@ -80,26 +80,27 @@ export function Tag({ name }: { name: string }) {
   const file = LOGO_FILES[name]
 
   return (
-    <span className="tag">
+    <span className="inline-flex items-center gap-1.5 rounded-full border border-line bg-pale px-[9px] py-[3px] text-[13px] leading-normal text-ink">
       {icon ? (
         <svg
           viewBox="0 0 24 24"
           aria-hidden="true"
+          className="size-3.5 shrink-0 fill-[var(--brand,currentColor)]"
           style={isVeryDark(icon.hex) ? undefined : ({ '--brand': `#${icon.hex}` } as CSSProperties)}
         >
           <path d={icon.path} />
         </svg>
       ) : file ? (
-        <img src={file} alt="" width={14} height={14} />
+        <img src={file} alt="" width={14} height={14} className="size-3.5 shrink-0" />
       ) : null}
       {name}
     </span>
   )
 }
 
-export function Tags({ items }: { items: string[] }) {
+export function Tags({ items, className = '' }: { items: string[]; className?: string }) {
   return (
-    <div className="tags">
+    <div className={`flex flex-wrap gap-1.5 ${className}`}>
       {items.map((name) => (
         <Tag key={name} name={name} />
       ))}
