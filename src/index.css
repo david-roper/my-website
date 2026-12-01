@@ -55,8 +55,12 @@ section h2{font-size:clamp(30px,3.4vw,42px);margin-bottom:8px}
 .card{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:20px;display:flex;flex-direction:column;gap:8px}
 .card h3{font-size:20px}
 .card p{margin:0;color:var(--mute);font-size:15.5px}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:8px}
-.tags span{font-size:13px;padding:3px 9px;border-radius:99px;background:var(--pale);color:var(--ink);border:1px solid var(--line)}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.card .tags{margin-top:auto;padding-top:8px}
+.skill .tags{margin-top:6px}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:13px;line-height:1.5;padding:3px 9px;border-radius:99px;background:var(--pale);color:var(--ink);border:1px solid var(--line)}
+.tag svg,.tag img{width:14px;height:14px;flex:none}
+.tag svg{fill:var(--brand,currentColor)}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
 .award{padding:16px 0;border-top:1px solid var(--line)}
 .award h3{font-size:19px}
@@ -64,7 +68,7 @@ section h2{font-size:clamp(30px,3.4vw,42px);margin-bottom:8px}
 .skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:0 32px}
 .skill{padding:14px 0;border-top:1px solid var(--line)}
 .skill b{display:block;font-family:"Space Grotesk",sans-serif;font-weight:600;margin-bottom:4px}
-.skill span{color:var(--mute);font-size:15.5px}
+.skill > span{color:var(--mute);font-size:15.5px}
 footer{background:var(--band);color:#fff}
 footer .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:end}
 footer h2{font-size:clamp(30px,3.4vw,42px)}
