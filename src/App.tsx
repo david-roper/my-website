@@ -183,11 +183,11 @@ export default function App() {
 
       <Section id="projects" alt title="Projects" lede="Open-source tools and side projects, from clinical data capture to music generation.">
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
-          <ProjectCard title="Open Data Capture" tags={['TypeScript', 'React', 'Node.js', 'Playwright', 'MongoDB']}>A web platform for collecting clinical neuroscience data. I'm a core contributor, building features used by clinicians and keeping them stable with end-to-end tests.</ProjectCard>
+          <ProjectCard title="Open Data Capture" tags={['TypeScript', 'React', 'Node.js', 'NestJS', 'Tailwind CSS', 'Playwright', 'MongoDB']}>A web platform for collecting clinical neuroscience data. I'm a core contributor, building features used by clinicians and keeping them stable with end-to-end tests.</ProjectCard>
           <ProjectCard title="Mouse Open Data Capture" tags={['TypeScript', 'React', 'Research data']}>The preclinical version of Open Data Capture, with metadata-tracking tools for animal research labs. It now holds more than 14,000 experiment records.</ProjectCard>
           <ProjectCard title="Marmoset Open Data Capture" tags={['TypeScript', 'React', 'Preclinical trials']}>A publicly hosted web app with dozens of experiment instruments, built for the TRIDENT preclinical trials initiative between McGill and Western.</ProjectCard>
           <ProjectCard title="Nipoppy pipelines" tags={['Python', 'Neuroimaging']}>Implemented fMRI processing pipelines in the Nipoppy ecosystem, and co-authored a 2026 OHBM abstract on its pipeline store, ecosystem and community.</ProjectCard>
-          <ProjectCard title="Melody" tags={['Python', 'Machine learning']}>A machine learning app that generates a chord progression and bassline from a melody the user enters. Third place at ConUHacks VII.</ProjectCard>
+          <ProjectCard title="Melody" tags={['Python', 'Machine learning', 'PyTorch']}>A machine learning app that generates a chord progression and bassline from a melody the user enters. Third place at ConUHacks VII.</ProjectCard>
           <ProjectCard title="Putter's Pickles supply app" tags={['KeystoneJS', 'GraphQL', 'Prisma']}>Engineering capstone (2023): a supply-management web app for a small food producer.</ProjectCard>
         </div>
       </Section>
@@ -211,10 +211,10 @@ export default function App() {
 
       <Section id="skills" alt title="Skills" lede="The tools I use day to day, and the ones I've worked with along the way.">
         <div className="grid grid-cols-[repeat(auto-fit,minmax(15em,1fr))] gap-x-8">
-          <Skill label="Web"><Tags items={['TypeScript', 'React', 'Node.js', '.NET', 'Keystone', 'REST APIs']} className="mt-1.5" /></Skill>
+          <Skill label="Web"><Tags items={['TypeScript', 'HTML', 'CSS', 'React', 'Angular', 'Node.js', 'NestJS', 'Tailwind CSS', '.NET', 'Keystone', 'REST APIs']} className="mt-1.5" /></Skill>
           <Skill label="Testing & DevOps"><Tags items={['Playwright', 'Vitest', 'Jest', 'Cypress', 'Docker', 'Jenkins']} className="mt-1.5" /></Skill>
-          <Skill label="Data & ML"><Tags items={['Python', 'Pandas', 'NumPy', 'PyTorch', 'scikit-learn', 'R', 'VBA', 'Power BI']} className="mt-1.5" /></Skill>
-          <Skill label="AI-assisted development"><Tags items={['Claude', 'OpenCode', 'Qwen', 'Copilot', 'locally hosted open-source LLMs']} className="mt-1.5" /></Skill>
+          <Skill label="Data & ML"><Tags items={['Python', 'Pandas', 'Polars', 'NumPy', 'PyTorch', 'scikit-learn', 'R', 'Excel', 'CSV', 'VBA', 'Power BI']} className="mt-1.5" /></Skill>
+          <Skill label="AI-assisted development"><Tags items={['Claude', 'OpenCode', 'Qwen', 'Copilot']} className="mt-1.5" /></Skill>
           <Skill label="Other languages"><Tags items={['C#', 'C++', 'Java', 'Ruby', 'Lisp']} className="mt-1.5" /></Skill>
           <Skill label="Spoken languages"><span className="text-[15.5px] text-mute">English and French (bilingual)</span></Skill>
         </div>
