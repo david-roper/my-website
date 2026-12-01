@@ -1,3 +1,4 @@
+import { Tags } from './components/Tag'
 import RecordGrid from './RecordGrid'
 
 export default function App() {
@@ -94,12 +95,12 @@ export default function App() {
           <h2>Projects</h2>
           <p className="lede">Open-source tools and side projects, from clinical data capture to music generation.</p>
           <div className="cards">
-            <article className="card"><h3>Open Data Capture</h3><p>A web platform for collecting clinical neuroscience data. I'm a core contributor, building features used by clinicians and keeping them stable with end-to-end tests.</p><div className="tags"><span>TypeScript</span><span>React</span><span>Node.js</span><span>Playwright</span><span>MongoDB</span></div></article>
-            <article className="card"><h3>Mouse Open Data Capture</h3><p>The preclinical version of Open Data Capture, with metadata-tracking tools for animal research labs. It now holds more than 14,000 experiment records.</p><div className="tags"><span>TypeScript</span><span>React</span><span>Research data</span></div></article>
-            <article className="card"><h3>Marmoset Open Data Capture</h3><p>A publicly hosted web app with dozens of experiment instruments, built for the TRIDENT preclinical trials initiative between McGill and Western.</p><div className="tags"><span>Web app</span><span>Preclinical trials</span></div></article>
-            <article className="card"><h3>Nipoppy pipelines</h3><p>Implemented fMRI processing pipelines in the Nipoppy ecosystem, and co-authored a 2026 OHBM abstract on its pipeline store, ecosystem and community.</p><div className="tags"><span>Python</span><span>Neuroimaging</span></div></article>
-            <article className="card"><h3>Melody</h3><p>A machine learning app that generates a chord progression and bassline from a melody the user enters. Third place at ConUHacks VII.</p><div className="tags"><span>Python</span><span>Machine learning</span><span>Hackathon</span></div></article>
-            <article className="card"><h3>Putter's Pickles supply app</h3><p>Engineering capstone (2023): a supply-management web app for a small food producer.</p><div className="tags"><span>KeystoneJS</span><span>GraphQL</span><span>Prisma</span></div></article>
+            <article className="card"><h3>Open Data Capture</h3><p>A web platform for collecting clinical neuroscience data. I'm a core contributor, building features used by clinicians and keeping them stable with end-to-end tests.</p><Tags items={["TypeScript", "React", "Node.js", "Playwright", "MongoDB"]} /></article>
+            <article className="card"><h3>Mouse Open Data Capture</h3><p>The preclinical version of Open Data Capture, with metadata-tracking tools for animal research labs. It now holds more than 14,000 experiment records.</p><Tags items={["TypeScript", "React", "Research data"]} /></article>
+            <article className="card"><h3>Marmoset Open Data Capture</h3><p>A publicly hosted web app with dozens of experiment instruments, built for the TRIDENT preclinical trials initiative between McGill and Western.</p><Tags items={["TypeScript", "React", "Preclinical trials"]} /></article>
+            <article className="card"><h3>Nipoppy pipelines</h3><p>Implemented fMRI processing pipelines in the Nipoppy ecosystem, and co-authored a 2026 OHBM abstract on its pipeline store, ecosystem and community.</p><Tags items={["Python", "Neuroimaging"]} /></article>
+            <article className="card"><h3>Melody</h3><p>A machine learning app that generates a chord progression and bassline from a melody the user enters. Third place at ConUHacks VII.</p><Tags items={["Python", "Machine learning"]} /></article>
+            <article className="card"><h3>Putter's Pickles supply app</h3><p>Engineering capstone (2023): a supply-management web app for a small food producer.</p><Tags items={["KeystoneJS", "GraphQL", "Prisma"]} /></article>
           </div>
         </div>
       </section>
@@ -126,11 +127,11 @@ export default function App() {
           <h2>Skills</h2>
           <p className="lede">The tools I use day to day, and the ones I've worked with along the way.</p>
           <div className="skills">
-            <div className="skill"><b>Web</b><span>TypeScript, React, Node.js, .NET, Keystone, REST APIs</span></div>
-            <div className="skill"><b>Testing &amp; DevOps</b><span>Playwright, Vitest, Jest, Cypress, Docker, Jenkins</span></div>
-            <div className="skill"><b>Data &amp; ML</b><span>Python, Pandas, NumPy, PyTorch, scikit-learn, R, VBA, Power BI</span></div>
-            <div className="skill"><b>AI-assisted development</b><span>Claude, OpenCode, Qwen, Copilot, locally hosted open-source LLMs</span></div>
-            <div className="skill"><b>Other languages</b><span>C#, C++, Java, Ruby, Lisp</span></div>
+            <div className="skill"><b>Web</b><Tags items={["TypeScript", "React", "Node.js", ".NET", "Keystone", "REST APIs"]} /></div>
+            <div className="skill"><b>Testing &amp; DevOps</b><Tags items={["Playwright", "Vitest", "Jest", "Cypress", "Docker", "Jenkins"]} /></div>
+            <div className="skill"><b>Data &amp; ML</b><Tags items={["Python", "Pandas", "NumPy", "PyTorch", "scikit-learn", "R", "VBA", "Power BI"]} /></div>
+            <div className="skill"><b>AI-assisted development</b><Tags items={["Claude", "OpenCode", "Qwen", "Copilot", "locally hosted open-source LLMs"]} /></div>
+            <div className="skill"><b>Other languages</b><Tags items={["C#", "C++", "Java", "Ruby", "Lisp"]} /></div>
             <div className="skill"><b>Spoken languages</b><span>English and French (bilingual)</span></div>
           </div>
         </div>
