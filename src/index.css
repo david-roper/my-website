@@ -38,6 +38,9 @@ nav a:hover,nav a:focus-visible{opacity:1;text-decoration:underline}
 .figures div{padding:16px 12px 4px 0}
 .figures strong{display:block;font-family:"Space Grotesk",sans-serif;font-size:clamp(24px,2.6vw,32px);line-height:1.1}
 .figures span{font-size:14px;color:#d6defe}
+.figures a{color:inherit;text-decoration:none}
+.figures a:hover strong,.figures a:focus-visible strong{text-decoration:underline}
+.figures a:focus-visible{outline:2px solid #fff;outline-offset:4px;border-radius:2px}
 section h2{font-size:clamp(30px,3.4vw,42px);margin-bottom:8px}
 .lede{color:var(--mute);margin:0 0 28px;max-width:62ch}
 .job{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:8px 32px;padding:22px 0;border-top:1px solid var(--line)}

@@ -26,9 +26,9 @@ export default function App() {
         <div className="wrap1">
           <div className="figures">
             <div><strong>3+ years</strong><span>shipping software at the Douglas</span></div>
-            <div><strong>$50,000</strong><span>Ludmer Centre seed grant, as developer</span></div>
-            <div><strong>BEng</strong><span>Software Engineering Co-op, Concordia</span></div>
-            <div><strong>3rd place</strong><span>ConUHacks VII</span></div>
+            <div><a href="#grants"><strong>$50,000</strong><span>Ludmer Centre seed grant, as developer</span></a></div>
+            <div><a href="#education"><strong>BEng</strong><span>Software Engineering Co-op, Concordia</span></a></div>
+            <div><a href="#awards"><strong>3rd place</strong><span>ConUHacks VII</span></a></div>
           </div>
         </div>
       </header>
