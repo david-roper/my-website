@@ -6,6 +6,11 @@
 <title>David Roper</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script>
+  // Apply the visitor's saved light/dark choice before first paint (see src/components/ThemeToggle.tsx).
+  const theme = localStorage.getItem('theme')
+  if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme
+</script>
 </head>
 <body>
   <div id="root"></div>
