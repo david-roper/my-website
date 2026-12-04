@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { Tags } from './components/Tag'
+import ThemeToggle from './components/ThemeToggle'
 import RecordGrid from './RecordGrid'
 
 // Shared layout pieces
@@ -123,6 +124,7 @@ export default function App() {
           <NavLink href="#education" optional>Education</NavLink>
           <NavLink href="#skills">Skills</NavLink>
           <NavLink href="#contact">Contact</NavLink>
+          <ThemeToggle />
         </div>
       </nav>
 
